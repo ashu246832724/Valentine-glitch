@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Proposal 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 90%;
+      max-width: 350px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #ff3366;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      margin: 10px;
+      cursor: pointer;
+    }
+    #yes {
+      background-color: #28a745;
+      color: white;
+    }
+    #no {
+      background-color: #dc3545;
+      color: white;
+    }
+    .emoji {
+      font-size: 40px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💖</h1>
+  <div>
+    <button id="yes" onclick="yesClicked()">Yes</button>
+    <button id="no" onclick="noClicked()">No</button>
+  </div>
+  <div id="result" class="emoji"></div>
+</div>
+
+<script>
+  let noCount = 0;
+
+  function yesClicked() {
+    document.getElementById("result").innerHTML = "🎉😍🥰💖✨";
+  }
+
+  function noClicked() {
+    const noBtn = document.getElementById("no");
+    noCount++;
+
+    if (noCount === 1) {
+      noBtn.innerText = "Really?";
+    } else if (noCount === 2) {
+      noBtn.innerText = "Pakka?";
+    } else if (noCount === 3) {
+      noBtn.innerText = "Pagal ho kya 😅";
+    } else {
+      noBtn.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
